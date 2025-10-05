@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trade - ForexTrade</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css"
+    />
+    <link rel="stylesheet" href="header.css" />
+  </head>
+  <body>
+    <div id="root">
+      <!-- ================================================================= -->
+      <!-- ================== START: UPDATED HEADER CODE =================== -->
+      <!-- ================================================================= -->
+      <header class="trade-header">
+        <nav class="header-desktop">
+          <div class="header-left">
+            <img
+              src="https://assets.exness.com/static/images/logo-yellow-horizontal.svg"
+              alt="ForexTrade Logo"
+              class="logo"
+            />
+
+            <div class="instrument-tabs-container">
+              <!-- Active Tab -->
+              <div class="instrument-tab active">
+                <div class="icon-stack">
+                  <svg><use href="#eur"></use></svg>
+                  <svg><use href="#usd"></use></svg>
+                </div>
+                <span class="pair-name">EUR/USD</span>
+                <button class="close-tab-btn">
+                  <svg><use href="#x"></use></svg>
+                </button>
+              </div>
+              <!-- Other Tabs -->
+              <div class="instrument-tab">
+                <div class="icon-stack">
+                  <svg><use href="#gbp"></use></svg>
+                  <svg><use href="#jpy"></use></svg>
+                </div>
+                <span class="pair-name">GBP/JPY</span>
+                <button class="close-tab-btn">
+                  <svg><use href="#x"></use></svg>
+                </button>
+              </div>
+              <div class="instrument-tab">
+                <div class="icon-stack">
+                  <svg><use href="#aud"></use></svg>
+                  <svg><use href="#cad"></use></svg>
+                </div>
+                <span class="pair-name">AUD/CAD</span>
+                <button class="close-tab-btn">
+                  <svg><use href="#x"></use></svg>
+                </button>
+              </div>
+              <div class="instrument-tab">
+                <div class="icon-stack">
+                  <svg><use href="#chf"></use></svg>
+                  <svg><use href="#jpy"></use></svg>
+                </div>
+                <span class="pair-name">CHF/JPY</span>
+                <button class="close-tab-btn">
+                  <svg><use href="#x"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <button class="add-tab-btn my-hover-effect">
+              <svg><use href="#plus"></use></svg>
+            </button>
+          </div>
+
+          <!-- HEADER RIGHT -->
+          <div class="header-right">
+            <div class="account-button cool-hover-effect">
+              <button type="button">
+                <!-- These two wrappers are needed to replicate the flexbox layout -->
+                <div class="button-container">
+                  <div class="button-content">
+                    <!-- Top Row -->
+                    <div class="account-info">
+                      <span class="badge">Demo</span>
+                      <span class="account-type">Standard</span>
+                    </div>
+
+                    <!-- Bottom Row -->
+                    <div class="account-balance">
+                      <div class="balance-value">
+                        <span id="headerBalance">500.00</span>
+                        <span class="currency">USD</span>
+                      </div>
+                      <svg height="16" width="16">
+                        <use href="#custom-caret-down-filled"></use>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="header-actions">
+              <button class="icon-btn my-hover-effect" aria-label="Alerts">
+                <svg><use xlink:href="#alarm"></use></svg>
+              </button>
+
+              <button class="icon-btn my-hover-effect" aria-label="Apps">
+                <svg><use xlink:href="#custom-product-selector"></use></svg>
+              </button>
+              <button class="icon-btn my-hover-effect" aria-label="Profile">
+                <svg><use xlink:href="#user-circle"></use></svg>
+              </button>
+            </div>
+            <a href="deposit.html" class="header-deposit-btn">Deposit</a>
+          </div>
+        </nav>
+
+        <!-- Mobile header remains unchanged for now -->
+        <nav class="header-mobile">
+          <!-- ... mobile nav content ... -->
+        </nav>
+        <div class="mobile-secondary-header">
+          <!-- ... mobile secondary header content ... -->
+        </div>
+      </header>
+      <!-- =============================================================== -->
+      <!-- ================== END: UPDATED HEADER CODE =================== -->
+      <!-- =============================================================== -->
+
+      <!-- Main Trading Interface (Unchanged) -->
+      <main class="trading-container">
+        <!-- ... the rest of your page content ... -->
+      </main>
+    </div>
+
+    <script
+      type="text/javascript"
+      src="https://s3.tradingview.com/tv.js"
+    ></script>
+    <script src="svg-loader.js"></script>
+    <script src="header.js"></script>
+    <script src="active.js"></script>
+  </body>
+</html>

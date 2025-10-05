@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trading Header Implementation</title>
+    <style>
+      /* All CSS remains completely unchanged, except for the .add-tab-btn:hover rule */
+      body {
+        background-color: #0f1923;
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+      }
+
+      :root {
+        --c-text-primary: #e6e8eb;
+        --c-text-secondary: #8a9bad;
+        --c-background-paper: #1a2a38;
+        --c-background-onpaper: #2c3e50;
+        --c-exness-main: #ffc800;
+        --f-country-simple-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        background-color: var(--c-background-paper);
+        height: 64px;
+        width: 100%;
+        border-bottom: 1px solid var(--c-background-onpaper);
+        box-sizing: border-box;
+      }
+
+      .logo {
+        display: block;
+        height: 40px;
+        padding: 13px 26px 11px 13px;
+      }
+
+      .instrument-tabs-container {
+        display: flex;
+        flex-direction: row;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .instrument-tab {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 100%;
+        max-width: 170px;
+        padding: 0 16px;
+        box-sizing: border-box;
+        white-space: nowrap;
+        cursor: pointer;
+        color: var(--c-text-secondary);
+        border-bottom: 4px solid transparent;
+        transition: color 0.2s, border-color 0.2s;
+      }
+
+      .instrument-tab:hover:not(.active) {
+        border-bottom: 2px solid var(--c-text-primary);
+      }
+
+      .instrument-tab.active {
+        color: var(--c-text-primary);
+        border-bottom: 4px solid var(--c-text-primary);
+      }
+
+      .pair-name {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .icon-stack {
+        position: relative;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .icon-stack svg {
+        position: absolute;
+        border-radius: 50%;
+      }
+
+      .icon-stack svg:first-child {
+        width: 22px;
+        height: 22px;
+        left: 0;
+        top: 0;
+      }
+      .icon-stack svg:last-child {
+        width: 22px;
+        height: 22px;
+        right: 0;
+        bottom: 0;
+      }
+
+      .icon-stack svg:only-child {
+        width: 32px;
+        height: 32px;
+        left: 0;
+        top: 0;
+      }
+
+      .add-tab-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+        cursor: pointer;
+        user-select: none;
+        vertical-align: middle;
+        appearance: none;
+        text-decoration: none;
+        box-shadow: none;
+        min-width: 48px;
+        width: 48px;
+        height: 48px;
+        color: var(--c-exness-main);
+        font-family: var(--f-country-simple-family);
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        padding: 0;
+        margin: 0;
+        outline: 0px;
+        transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+          box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1),
+          border-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+          color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* 
+        ============================================================
+        THIS IS THE ONLY SECTION THAT HAS BEEN CHANGED
+        ============================================================
+        */
+      .add-tab-btn:hover {
+        background-color: rgba(108, 133, 149, 0.3);
+        border-color: rgba(128, 153, 169, 0.5);
+      }
+
+      .add-tab-btn svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .close-tab-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+        cursor: pointer;
+        user-select: none;
+        vertical-align: middle;
+        appearance: none;
+        box-shadow: none;
+        text-transform: none;
+        color: rgb(255, 229, 53);
+        min-width: 24px;
+        min-height: 24px;
+        font-family: var(--f-country-simple-family);
+        font-weight: 400;
+        line-height: 20px;
+        font-size: 14px;
+        letter-spacing: 0.3px;
+        outline: 0px;
+        margin: 0px;
+        text-decoration: none;
+        padding: 0;
+        transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+          box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1),
+          border-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+          color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+        border-radius: 4px;
+        border: 1px solid transparent;
+        background: transparent;
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 24px;
+        height: 24px;
+        opacity: 0;
+      }
+
+      .instrument-tab:hover .close-tab-btn {
+        opacity: 1;
+      }
+
+      .close-tab-btn:hover {
+        background-color: rgba(255, 229, 53, 0.1);
+        border-color: rgba(255, 229, 53, 0.5);
+      }
+
+      .close-tab-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header-left">
+      <img
+        src="https://assets.exness.com/static/images/logo-yellow-horizontal.svg"
+        alt="ForexTrade Logo"
+        class="logo"
+      />
+
+      <div class="instrument-tabs-container">
+        <!-- Active Tab -->
+        <div class="instrument-tab active">
+          <div class="icon-stack">
+            <svg><use href="#eur"></use></svg>
+            <svg><use href="#usd"></use></svg>
+          </div>
+          <span class="pair-name">EUR/USD</span>
+          <button class="close-tab-btn">
+            <svg><use href="#x"></use></svg>
+          </button>
+        </div>
+        <!-- Other Tabs -->
+        <div class="instrument-tab">
+          <div class="icon-stack">
+            <svg><use href="#gbp"></use></svg>
+            <svg><use href="#jpy"></use></svg>
+          </div>
+          <span class="pair-name">GBP/JPY</span>
+          <button class="close-tab-btn">
+            <svg><use href="#x"></use></svg>
+          </button>
+        </div>
+        <div class="instrument-tab">
+          <div class="icon-stack">
+            <svg><use href="#aud"></use></svg>
+            <svg><use href="#cad"></use></svg>
+          </div>
+          <span class="pair-name">AUD/CAD</span>
+          <button class="close-tab-btn">
+            <svg><use href="#x"></use></svg>
+          </button>
+        </div>
+        <div class="instrument-tab">
+          <div class="icon-stack">
+            <svg><use href="#chf"></use></svg>
+            <svg><use href="#jpy"></use></svg>
+          </div>
+          <span class="pair-name">CHF/JPY</span>
+          <button class="close-tab-btn">
+            <svg><use href="#x"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="add-tab-btn">
+        <svg><use href="#plus"></use></svg>
+      </button>
+    </div>
+
+    <script>
+      // Your JavaScript remains completely unchanged
+      document.addEventListener("DOMContentLoaded", () => {
+        const tabsContainer = document.querySelector(
+          ".instrument-tabs-container"
+        );
+
+        const handleTabClick = (event) => {
+          const clickedTab = event.target.closest(".instrument-tab");
+
+          if (clickedTab) {
+            setActiveTab(clickedTab);
+          }
+        };
+
+        const setActiveTab = (tabToActivate) => {
+          const currentActiveTab = tabsContainer.querySelector(
+            ".instrument-tab.active"
+          );
+
+          if (currentActiveTab && currentActiveTab !== tabToActivate) {
+            currentActiveTab.classList.remove("active");
+          }
+
+          tabToActivate.classList.add("active");
+
+          console.log(
+            `Asset switched to: ${
+              tabToActivate.querySelector(".pair-name").textContent
+            }`
+          );
+        };
+
+        tabsContainer.addEventListener("click", handleTabClick);
+      });
+    </script>
+  </body>
+</html>

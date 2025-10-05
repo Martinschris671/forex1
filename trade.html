@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trade - ForexTrade</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome has been removed -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css"
+    />
+    <link rel="stylesheet" href="trade.css" />
+  </head>
+  <body>
+    <div id="root">
+      <header class="trade-header">
+        <nav class="header-desktop">
+          <div class="header-left">
+            <img
+              src="https://assets.exness.com/static/images/logo-yellow-horizontal.svg"
+              alt="ForexTrade Logo"
+              class="logo"
+            />
+            <div class="instrument-tabs-container">
+              <div
+                id="headerInstrumentTabs"
+                class="instrument-tabs-wrapper"
+              ></div>
+            </div>
+            <button class="add-tab-btn">
+              <svg><use xlink:href="#plus"></use></svg>
+            </button>
+          </div>
+          <div class="header-right">
+            <div class="account-info">
+              <div class="account-type">
+                <span class="real-badge">Real</span>
+                <span>Standard</span>
+              </div>
+              <div class="account-balance">
+                <span id="headerBalance">0.00 USD</span>
+                <svg>
+                  <use xlink:href="#chevron-down"></use>
+                </svg>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button class="icon-btn">
+                <svg><use xlink:href="#alarm"></use></svg>
+              </button>
+              <button class="icon-btn">
+                <svg><use xlink:href="#settings"></use></svg>
+              </button>
+              <a href="deposit.html" class="header-deposit-btn">Deposit</a>
+            </div>
+          </div>
+        </nav>
+
+        <nav class="header-mobile">
+          <button class="icon-btn hamburger-menu">
+            <svg><use xlink:href="#menu-2"></use></svg>
+          </button>
+          <div class="account-info-mobile">
+            <div class="account-type-mobile">
+              <span class="demo-badge">Demo</span>
+              <span>Standard</span>
+            </div>
+            <div class="account-balance-mobile" id="headerBalanceMobile">
+              500.00 USD
+            </div>
+          </div>
+          <a href="deposit.html" class="header-deposit-btn">Deposit</a>
+        </nav>
+        <div class="mobile-secondary-header">
+          <div class="instrument-selector">
+            <div class="icon-stack">
+              <span class="flag-icon flag-icon-gb flag-icon-top"></span>
+              <span class="flag-icon flag-icon-us flag-icon-bottom"></span>
+            </div>
+            <span class="pair-name">GBP/USD</span>
+            <svg class="chevron-down-icon">
+              <use xlink:href="#chevron-down"></use>
+            </svg>
+          </div>
+          <div class="mobile-actions">
+            <button class="icon-btn">
+              <svg><use xlink:href="#briefcase"></use></svg>
+            </button>
+            <div class="settings-icon-wrapper">
+              <button class="icon-btn">
+                <svg><use xlink:href="#settings"></use></svg>
+              </button>
+              <span class="notification-dot"></span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Trading Interface (Unchanged) -->
+      <main class="trading-container">
+        <aside class="panel market-selection-panel">
+          <div class="panel-header">
+            <input
+              type="search"
+              id="marketSearch"
+              placeholder="Search pairs (e.g., EURUSD)"
+            />
+          </div>
+          <ul id="marketList" class="market-list"></ul>
+        </aside>
+        <div class="center-container">
+          <div class="panel tradingview-panel">
+            <div id="tradingview_chart_container"></div>
+          </div>
+          <div class="panel positions-panel">
+            <div class="positions-tabs">
+              <button class="tab-btn active" data-tab="positions">
+                Open Positions (<span id="positionsCount">0</span>)
+              </button>
+              <button class="tab-btn" data-tab="history">Order History</button>
+            </div>
+            <div class="positions-content">
+              <div id="positionsTab" class="tab-content active">
+                <div class="table-wrapper">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Pair</th>
+                        <th>Type</th>
+                        <th>Amount (USD)</th>
+                        <th>Open Price</th>
+                        <th>Current Price</th>
+                        <th>P/L (USD)</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="openPositionsTable"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div id="historyTab" class="tab-content">
+                <div class="table-wrapper">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Pair</th>
+                        <th>Type</th>
+                        <th>Amount (USD)</th>
+                        <th>Open Price</th>
+                        <th>Close Price</th>
+                        <th>P/L (USD)</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="orderHistoryTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel order-panel">
+          <h3 class="order-title">Place Order</h3>
+          <div class="order-balance">
+            <span>Available Balance:</span>
+            <strong id="availableBalance">$0.00</strong>
+          </div>
+          <div class="order-form">
+            <label for="orderAmount">Amount (USD)</label>
+            <div class="input-group">
+              <input type="number" id="orderAmount" placeholder="0.00" />
+              <span>USD</span>
+            </div>
+            <div class="order-info">
+              <span>Est. Quantity:</span>
+              <span id="estQuantity">0.00000</span>
+            </div>
+            <div class="order-actions">
+              <button id="buyBtn" class="btn buy">Buy / Long</button>
+              <button id="sellBtn" class="btn sell">Sell / Short</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script
+      type="text/javascript"
+      src="https://s3.tradingview.com/tv.js"
+    ></script>
+    <!-- ADDED SVG LOADER SCRIPT -->
+    <script src="svg-loader.js"></script>
+    <script src="trade.js"></script>
+  </body>
+</html>

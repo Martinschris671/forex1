@@ -1,0 +1,563 @@
+/* --- Global Styles & Variables --- */
+:root {
+  --primary-bg: #3f474b;
+  --secondary-bg: #141d22;
+  --text-primary: #ffffff;
+  --text-secondary: #848e9c;
+  --accent-yellow: #f0b90b;
+  --positive: #0ecb81;
+  --negative: #f6465d;
+  --border-color: #2a2e39;
+  --button-bg: #363a45;
+  --demo-badge-bg: #46cd7c29;
+  --demo-badge-text: #74d99d;
+  --standard-text-color: #edf0f299;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+a {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* --- Header Styles --- */
+.trade-header {
+  background-color: var(--secondary-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+.header-desktop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+  padding: 0 16px;
+}
+.header-left,
+.header-right,
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.logo {
+  height: 24px;
+  margin-right: 8px;
+}
+.instrument-tabs-container {
+  flex-grow: 1;
+  overflow: hidden;
+  height: 100%;
+}
+.instrument-tabs-wrapper {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  transition: transform 0.3s ease;
+}
+
+/* --- Icon & Instrument Styles --- */
+.icon-stack {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.icon-stack .flag-icon {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--primary-bg);
+  background-size: cover;
+  background-position: center;
+}
+.icon-stack .flag-icon-bottom {
+  top: 3px;
+  left: 6px;
+  z-index: 1;
+}
+.icon-stack .flag-icon-top {
+  top: 3px;
+  left: 0;
+  z-index: 2;
+}
+.instrument-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  height: 100%;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+}
+.instrument-tab:hover {
+  background-color: var(--button-bg);
+}
+.instrument-tab.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--text-primary);
+}
+.instrument-tab .pair-name {
+  white-space: nowrap;
+}
+
+/* --- SVG Icon Styles --- */
+.icon-btn,
+.add-tab-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+.icon-btn:hover,
+.add-tab-btn:hover {
+  color: var(--text-primary);
+}
+.icon-btn svg,
+.add-tab-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+.account-balance svg,
+.instrument-selector svg.chevron-down-icon {
+  width: 16px;
+  height: 16px;
+  fill: var(--text-secondary);
+}
+
+/* --- Account Component Styles --- */
+.account-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.account-info:hover {
+  background-color: var(--button-bg);
+}
+.account-type {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.real-badge,
+.demo-badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  background-color: var(--demo-badge-bg);
+  color: var(--demo-badge-text);
+}
+.account-type span:not([class]) {
+  color: var(--standard-text-color);
+  font-size: 12px;
+  font-weight: 500;
+}
+.account-balance {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.header-deposit-btn {
+  background-color: var(--button-bg);
+  border: 1px solid var(--button-bg);
+  color: var(--text-primary);
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.header-deposit-btn:hover {
+  background-color: #454a55;
+}
+
+/* --- Main Trading Interface Styles --- */
+.trading-container {
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  gap: 8px;
+  /* 56px header height + 1px border */
+  height: calc(100vh - 57px);
+  padding: 8px;
+}
+.panel {
+  background-color: var(--secondary-bg);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Left Panel: Market Selection */
+.market-selection-panel .panel-header {
+  padding: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+#marketSearch {
+  width: 100%;
+  background-color: #333;
+  border: 1px solid #444;
+  color: var(--text-primary);
+  padding: 8px;
+  border-radius: 4px;
+}
+.market-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+.market-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  border-bottom: 1px solid #2a2a2a;
+  transition: background-color 0.2s;
+}
+.market-list-item:hover,
+.market-list-item.active {
+  background-color: #2a2a2a;
+}
+.market-list-item.active .pair-name {
+  color: var(--accent-yellow);
+}
+
+/* Center Container: Chart & Positions */
+.center-container {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 8px;
+  overflow: hidden;
+}
+.tradingview-panel {
+  min-height: 300px; /* Ensure chart is usable */
+}
+#tradingview_chart_container {
+  width: 100%;
+  height: 100%;
+}
+.positions-panel {
+  max-height: 40%; /* Limit height on large screens */
+}
+.positions-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 16px;
+  flex-shrink: 0;
+}
+.tab-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  position: relative;
+}
+.tab-btn.active {
+  color: var(--accent-yellow);
+}
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-yellow);
+}
+.positions-content {
+  flex-grow: 1;
+  overflow-y: auto;
+}
+.tab-content {
+  display: none;
+}
+.tab-content.active {
+  display: block;
+}
+.table-wrapper {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+th {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+td {
+  font-weight: 500;
+}
+.close-btn {
+  background-color: #444;
+  border: none;
+  color: var(--text-primary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.close-btn:hover {
+  background-color: var(--negative);
+}
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.delete-btn:hover {
+  color: var(--negative);
+}
+
+/* Right Panel: Order Form */
+.order-panel {
+  padding: 16px;
+}
+.order-title {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+.order-balance {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+}
+.order-form label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  display: block;
+}
+.input-group {
+  display: flex;
+  align-items: center;
+  background-color: var(--primary-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding-right: 12px;
+}
+#orderAmount {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  padding: 12px;
+  font-size: 16px;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.order-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  margin-bottom: 24px;
+  color: var(--text-secondary);
+}
+.order-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.btn {
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+.btn:hover {
+  filter: brightness(1.15);
+}
+.btn.buy {
+  background-color: var(--positive);
+  color: #fff;
+}
+.btn.sell {
+  background-color: var(--negative);
+  color: #fff;
+}
+
+/* --- Responsive Design --- */
+.header-mobile,
+.mobile-secondary-header {
+  display: none;
+}
+
+/* Tablet to Desktop Transition */
+@media (max-width: 1200px) {
+  .trading-container {
+    grid-template-columns: 240px 1fr 280px;
+  }
+}
+
+/* Mobile & Tablet View */
+@media (max-width: 992px) {
+  /* Hide desktop header and show mobile headers */
+  .header-desktop {
+    display: none;
+  }
+  .trade-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+  }
+  
+  /* Style Mobile Headers */
+  .header-mobile, .mobile-secondary-header {
+    display: flex;
+  }
+  .header-mobile {
+    justify-content: flex-start;
+    align-items: center;
+    height: 56px;
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .mobile-secondary-header {
+    justify-content: space-between;
+    align-items: center;
+    height: 48px;
+    padding: 0 16px;
+  }
+  .account-info-mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .account-type-mobile {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .account-balance-mobile {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .header-mobile .header-deposit-btn {
+    margin-left: auto;
+    padding: 8px 16px;
+  }
+  .instrument-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 18px;
+  }
+  .mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .settings-icon-wrapper {
+    position: relative;
+    display: flex;
+  }
+  .notification-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    background-color: #3b82f6;
+    border-radius: 50%;
+    border: 1.5px solid var(--secondary-bg);
+  }
+  
+  /* Main Content Layout for Mobile */
+  /* Add padding to body to prevent content from hiding under fixed header */
+  #root {
+    padding-top: 104px; /* 56px + 48px */
+  }
+  .trading-container {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding-top: 0;
+  }
+  .center-container {
+    /* Set logical order for mobile */
+    order: 1; 
+    display: flex;
+    flex-direction: column;
+  }
+  .order-panel {
+    order: 2;
+  }
+  .market-selection-panel {
+    order: 3;
+    min-height: 300px; /* Give it a minimum height */
+  }
+  .tradingview-panel {
+    height: 45vh; /* Assign a viewport-based height */
+    min-height: 350px;
+  }
+  .positions-panel {
+    flex-grow: 1; /* Allow it to take remaining space */
+    min-height: 250px;
+    max-height: none; /* Remove desktop max-height */
+  }
+}
