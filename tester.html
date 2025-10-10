@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy/Sell Panel Structure</title>
+    <style>
+        :root {
+            /* --- Colors & Sizing --- */
+            --bg-page: #000;
+            --bg-panel: #1c212e;
+            --bg-placeholder: #2a3040;
+            --border-color: #3c4354;
+            --text-color: #8b93a5;
+            --panel-width: 280px; /* Width of the order panel */
+        }
+
+        /* --- Base Page Setup --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-color);
+            font-family: sans-serif;
+            height: 100vh;
+        }
+
+        /* --- Main Grid Layout --- */
+        /* A simplified grid to correctly place the panel and footer */
+        .page-grid-container {
+            display: grid;
+            height: 100%;
+            grid-template-columns: 1fr 1fr var(--panel-width); /* Simplified 3-column layout */
+            grid-template-rows: 1fr 44px; /* Main content row and footer row */
+            gap: 4px;
+        }
+
+        /* --- Order Panel Structure --- */
+        .order-panel-container {
+            grid-column: 3 / 4; /* Place in the last column */
+            grid-row: 1 / 2;    /* Place in the top row */
+            background-color: var(--bg-panel);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px; /* Spacing between panel sections */
+        }
+
+        /* --- Panel Sections (Placeholders) --- */
+        .panel-header,
+        .regular-form-selector,
+        .trade-buttons-section,
+        .market-tabs,
+        .form-group {
+            width: 100%;
+            min-height: 40px;
+            background-color: var(--bg-placeholder);
+            border: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .trade-buttons-section {
+            /* Special styling for the complex buy/sell button area */
+            height: 100px;
+            flex-direction: column;
+            justify-content: space-around;
+            padding: 8px;
+        }
+
+        .form-group {
+            height: 56px;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 8px;
+            gap: 5px;
+        }
+
+        /* --- Footer CSS (from your prompt) --- */
+        .DesktopBottomPanel_container__6d621 {
+            container: footer / inline-size;
+            position: relative;
+            z-index: 2;
+            /* grid-column: 2 / 5; -> Adjusted for simplified 3-column grid */
+            grid-column: 1 / 4; 
+            grid-row: 2 / 3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 44px;
+            overflow: hidden;
+            
+            /* Placeholder styles for visibility */
+            background: var(--bg-panel);
+            border: 1px dashed var(--border-color);
+        }
+
+        /* For demo purposes to show text in the placeholder */
+        .footer-placeholder-text {
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-grid-container">
+
+        <!-- This is the Buy/Sell Panel structure -->
+        <aside class="order-panel-container">
+            <div class="panel-header">Panel Header (EUR/USD & Close)</div>
+            <div class="regular-form-selector">"Regular form" Selector</div>
+            <div class="trade-buttons-section">
+                <div>Sell/Buy Buttons Area</div>
+                <div>Percentage Bars Area</div>
+            </div>
+            <div class="market-tabs">Market/Pending Tabs</div>
+            <div class="form-group">
+                <span>Volume Input</span>
+                <div style="width: 100%; height: 25px; background-color: #333948;"></div>
+            </div>
+            <div class="form-group">
+                <span>Take Profit Input</span>
+                <div style="width: 100%; height: 25px; background-color: #333948;"></div>
+            </div>
+            <div class="form-group">
+                <span>Stop Loss Input</span>
+                <div style="width: 100%; height: 25px; background-color: #333948;"></div>
+            </div>
+        </aside>
+
+        <!-- This is the Footer structure using your provided class -->
+        <footer class="DesktopBottomPanel_container__6d621">
+            <div class="footer-placeholder-text">Footer Placeholder</div>
+        </footer>
+
+    </div>
+
+</body>
+</html>

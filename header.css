@@ -1,26 +1,38 @@
 /* --- Global Styles & Variables --- */
 :root {
-  --primary-bg: #1c2227; /* Darker background from image */
-  --secondary-bg: #141d22; /* Even darker panel background */
+  /* Colors */
+  --primary-bg: #272f34;
+  --secondary-bg: #141d22;
   --text-primary: #edf0f2;
   --text-secondary: #848e9c;
+  --border-color: #2a2e39;
+  --button-bg: #363a45;
   --accent-yellow: #f0b90b;
   --positive: #0ecb81;
   --negative: #f6465d;
-  --border-color: #2a2e39;
-  --button-bg: #363a45;
-  --demo-badge-bg: rgba(70, 205, 124, 0.16); /* Exact green from image */
-  --demo-badge-text: #74d99d;
-  --standard-text-color: #edf0f299;
   --notification-blue: #3b82f6;
-  --desktop-header-height: 64px;
+
+  /* Badge Colors */
+  --demo-badge-bg: rgba(70, 205, 124, 0.16);
+  --demo-badge-text: #74d99d;
+
+  /* Replicated Variables from Image */
   --c-neutral-brandedContent: #edf0f2;
   --c-text-primary: #edf0f2;
   --c-text-secondary: #8a9bad;
   --c-success-ultralight: rgba(70, 205, 124, 0.16);
   --c-success-brandedContent: #74d99d;
+
+  /* Sizing */
+  --desktop-header-height: 64px;
+  --mobile-header-primary-height: 56px;
+  --mobile-header-secondary-height: 48px;
+
+  /* Typography */
   --f-country-simple-family: "aktiv-grotesk", sans-serif;
 }
+
+/* --- Font Definitions --- */
 @font-face {
   font-family: aktiv-grotesk;
   src: url(https://use.typekit.net/af/814a71/00000000000000007753ca40/31/l?primer=a975d353c02f128584dcb50ee9de0ee9b02639b791a0e4609b2a3e4d6432ffa0&fvd=n6&v=3)
@@ -35,71 +47,216 @@
   font-stretch: normal;
 }
 
+/* --- Global Resets --- */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
+
 body {
-  font-family: "aktiv-grotesk", sans-serif;
+  font-family: var(--f-country-simple-family);
   background-color: var(--primary-bg);
   color: var(--text-primary);
   font-size: 14px;
+  height: 100vh;
+  overflow: clip; /* Strictly prevents the entire page from scrolling */
 }
+
 a {
   color: var(--text-primary);
   text-decoration: none;
 }
+
 #root {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  gap: 4px;
 }
 
 /* ================================================================= */
-/* ======================== HEADER STYLES ========================== */
+/* ===================== SHARED HEADER COMPONENTS ================== */
+/* ================================================================= */
+
+/* --- Buttons --- */
+.icon-btn,
+.add-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  padding: 0;
+  margin: 0;
+  outline: 0;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.icon-btn svg,
+.add-tab-btn svg {
+  fill: currentColor;
+}
+.plus-wrapper {
+  padding: 8px 16px;
+}
+.close-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  outline: 0;
+  cursor: pointer;
+  color: rgb(255, 229, 53);
+  opacity: 0;
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 250ms cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s;
+}
+
+.close-tab-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* --- Account Button --- */
+.account-button button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 8px 16px;
+  cursor: pointer;
+  color: var(--c-neutral-brandedContent);
+  font-family: var(--f-country-simple-family);
+}
+.button-container {
+  display: flex;
+  align-items: flex-end;
+}
+.button-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.account-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+}
+.badge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 20px;
+  min-width: 20px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+  font-size: 12px;
+  background-color: var(--c-success-ultralight);
+  color: var(--c-success-brandedContent);
+}
+.account-type {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--c-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.account-balance {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.balance-value {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.currency {
+  font-weight: 400;
+  font-size: 12px;
+}
+.account-balance svg {
+  fill: var(--c-text-secondary);
+}
+
+/* --- Hover Effects --- */
+.my-hover-effect,
+.cool-hover-effect {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.my-hover-effect:hover,
+.cool-hover-effect:hover {
+  background-color: rgba(108, 133, 149, 0.3);
+  border-color: rgba(128, 153, 169, 0.5);
+}
+.close-tab-btn:hover {
+  background-color: rgba(255, 229, 53, 0.1);
+  border-color: rgba(255, 229, 53, 0.5);
+}
+
+/* ================================================================= */
+/* ======================== DESKTOP HEADER ========================= */
 /* ================================================================= */
 .trade-header {
   background-color: var(--secondary-bg);
-  border-bottom: 1px solid var(--border-color);
-  height: 64px; /* Updated height from image */
-  padding: 0 16px;
   position: relative;
   z-index: 100;
 }
-
 .header-desktop {
-  height: var(--desktop-header-height);
-
   display: flex;
-  width: 100%;
-  height: 100%;
-  overflow: initial;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--desktop-header-height);
+  padding: 0 16px;
 }
-
 .header-left {
   display: flex;
   align-items: center;
-  background-color: var(--c-background-paper);
-  height: 64px;
-  width: 100%;
-  border-bottom: 1px solid var(--c-background-onpaper);
-  box-sizing: border-box;
+  height: 100%;
+  flex-shrink: 1;
+  min-width: 0;
 }
-
 .logo {
-  display: block;
   height: 40px;
   padding: 13px 26px 11px 13px;
 }
-
 .instrument-tabs-container {
   display: flex;
-  flex-direction: row;
   height: 100%;
-  overflow: hidden;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
-
+.instrument-tabs-container::-webkit-scrollbar {
+  display: none;
+}
 .instrument-tab {
   position: relative;
   display: flex;
@@ -108,46 +265,36 @@ a {
   height: 100%;
   max-width: 170px;
   padding: 0 16px;
-  box-sizing: border-box;
   white-space: nowrap;
   cursor: pointer;
   color: var(--c-text-secondary);
   border-bottom: 4px solid transparent;
   transition: color 0.2s, border-color 0.2s;
 }
-
 .instrument-tab:hover:not(.active) {
   border-bottom: 2px solid var(--c-text-primary);
 }
-
 .instrument-tab.active {
   color: var(--c-text-primary);
   border-bottom: 4px solid var(--c-text-primary);
 }
-
-.pair-name {
-  margin: 0px;
-  font-family: var(--f-country-simple-family);
-  font-weight: 200;
-  line-height: 24px;
-  font-size: 16px;
-  letter-spacing: 0.3px;
+.instrument-tab:hover .close-tab-btn {
+  opacity: 1;
 }
-
+.pair-name {
+  font-size: 16px;
+  font-weight: 200;
+}
 .icon-stack {
   position: relative;
   width: 32px;
   height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-shrink: 0;
 }
-
 .icon-stack svg {
   position: absolute;
   border-radius: 50%;
 }
-
 .icon-stack svg:first-child {
   width: 22px;
   height: 22px;
@@ -160,280 +307,15 @@ a {
   right: 0;
   bottom: 0;
 }
-
-.icon-stack svg:only-child {
-  width: 32px;
-  height: 32px;
-  left: 0;
-  top: 0;
-}
-
-.add-tab-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-  cursor: pointer;
-  user-select: none;
-  vertical-align: middle;
-  appearance: none;
-  text-decoration: none;
-  box-shadow: none;
-  min-width: 48px;
-  width: 48px;
-  height: 48px;
-  color: var(--c-exness-main);
-  font-family: var(--f-country-simple-family);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  padding: 0;
-  margin: 0;
-  outline: 0px;
-  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    color 250ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* 
-        ============================================================
-        THIS IS THE ONLY SECTION THAT HAS BEEN CHANGED
-        ============================================================
-        */
-.add-tab-btn:hover {
-  background-color: rgba(108, 133, 149, 0.3);
-  border-color: rgba(128, 153, 169, 0.5);
-  cursor: pointer;
-}
-
-.add-tab-btn svg {
-  width: 24px;
-  height: 24px;
-}
-
-.close-tab-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-  cursor: pointer;
-  user-select: none;
-  vertical-align: middle;
-  appearance: none;
-  box-shadow: none;
-  text-transform: none;
-  color: rgb(255, 229, 53);
-  min-width: 24px;
-  min-height: 24px;
-  font-family: var(--f-country-simple-family);
-  font-weight: 400;
-  line-height: 20px;
-  font-size: 14px;
-  letter-spacing: 0.3px;
-  outline: 0px;
-  margin: 0px;
-  text-decoration: none;
-  padding: 0;
-  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    color 250ms cubic-bezier(0.4, 0, 0.2, 1);
-  border-radius: 4px;
-  border: 1px solid transparent;
-  background: transparent;
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 24px;
-  height: 24px;
-  opacity: 0;
-}
-
-.instrument-tab:hover .close-tab-btn {
-  opacity: 1;
-}
-
-.close-tab-btn:hover {
-  background-color: rgba(255, 229, 53, 0.1);
-  border-color: rgba(255, 229, 53, 0.5);
-}
-
-.close-tab-btn svg {
-  width: 16px;
-  height: 16px;
-}
-
-/* --- Header Right --- */
 .header-right {
-  padding: 6px 16px 6px 0;
   display: flex;
   align-items: center;
   gap: 8px;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0; /* Prevent this section from shrinking */
+  flex-shrink: 0;
 }
-
 .account-button button {
-  /* Core layout and alignment */
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  box-sizing: border-box;
-
-  /* Appearance and sizing */
-  background: transparent;
+  height: 48px;
   min-width: 76px;
-  height: 48px; /* from AccountButton_button__4334f */
-  padding: 8px 16px; /* from [dir] .AccountButton_button__4334f */
-  border: 1px solid transparent;
-  border-radius: 4px;
-  box-shadow: none;
-
-  /* Font and Text */
-  font-family: var(--f-country-simple-family);
-  color: var(--c-neutral-brandedContent);
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  letter-spacing: 0.3px;
-  text-transform: none;
-  text-decoration: none;
-
-  /* Interactivity */
-  cursor: pointer;
-  user-select: none;
-  outline: 0px;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    color 250ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.account-button button:hover {
-  background-color: rgba(108, 133, 149, 0.1);
-}
-
-/* This wrapper is needed to align the content block correctly */
-.button-container {
-  display: flex;
-  align-items: flex-end;
-}
-
-/* This wrapper creates the two-line vertical layout */
-.button-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  flex-wrap: nowrap;
-  gap: 2px;
-}
-
-/* Styles for the top row (Badge and Account Type) */
-.account-info {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-/* Styles for the "Demo" badge */
-.badge {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-sizing: border-box;
-  height: 20px;
-  min-width: 20px;
-  padding: 2px 6px;
-  border-radius: 2px;
-  white-space: nowrap;
-
-  /* Typography */
-  font-family: var(--f-country-simple-family);
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.5px;
-
-  /* Color */
-  background-color: var(--c-success-ultralight);
-  color: var(--c-success-brandedContent);
-}
-
-/* Styles for the "Standard" account type text */
-.account-type {
-  font-family: var(--f-country-simple-family);
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.5px;
-  color: var(--c-text-secondary);
-
-  /* Text overflow handling */
-  max-width: 150px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-/* Styles for the bottom row (Balance and Currency) */
-.account-balance {
-  height: 24px;
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 4px;
-  align-items: center;
-  font-weight: 600;
-  line-height: 20px;
-  font-size: 14px;
-  letter-spacing: 0.3px;
-}
-
-/* A wrapper for the balance and currency text */
-.balance-value {
-  display: flex;
-  gap: 4px;
-}
-
-/* Styles for the balance number */
-#headerBalance {
-  color: var(--c-text-primary);
-  white-space: nowrap;
-  transition: color 0.5s ease, text-shadow 0.5s ease;
-}
-
-/* Styles for the "USD" currency text */
-.currency {
-  font-weight: 400; /* Overrides the parent's bold */
-  color: var(--text-primary);
-}
-
-/* --- THE HOVER EFFECT CODE --- */
-
-.cool-hover-effect {
-  border-radius: 4px;
-  background-color: transparent;
-  border: 1px solid transparent;
-  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.cool-hover-effect:hover {
-  background-color: rgba(108, 133, 149, 0.3);
-  border-color: rgba(128, 153, 169, 0.5);
-  cursor: pointer;
-}
-/* Styles for the SVG caret icon */
-.account-balance svg {
-  fill: var(--c-text-secondary);
 }
 .header-actions {
   display: flex;
@@ -442,112 +324,171 @@ a {
 }
 .icon-btn,
 .add-tab-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  min-width: 48px;
+  width: 48px;
   height: 48px;
-  border-radius: 4px; /* Exact border radius */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-primary);
-  transition: all 0.2s ease;
-}
-.icon-btn:hover,
-.add-tab-btn:hover {
-  color: var(--text-primary);
-  background-color: var(--button-bg);
 }
 .icon-btn svg,
 .add-tab-btn svg {
-  width: 24px; /* Exact icon size */
+  width: 24px;
   height: 24px;
-  fill: currentColor;
 }
-
-.settings-icon-wrapper {
-  position: relative;
-}
-.notification-dot {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 8px;
-  height: 8px;
-  background-color: var(--notification-blue);
-  border-radius: 50%;
-  border: 1.5px solid var(--secondary-bg);
-}
-
-/* The styles are now applied directly to your anchor tag class */
 .header-deposit-btn {
-  /* Core layout and alignment */
   display: inline-flex;
-  -webkit-box-align: center;
   align-items: center;
-  -webkit-box-pack: center;
   justify-content: center;
-  position: relative;
-  box-sizing: border-box;
-
-  /* Sizing */
-  min-width: 184px; /* Applied from the old .DepositButton_wrapper rule */
+  min-width: 184px;
   min-height: 40px;
   padding: 5px 20px;
-
-  /* Font and Text Styling */
-
-  font-weight: 400;
   font-size: 14px;
-  line-height: 20px;
-  letter-spacing: 0.3px;
-  color: rgb(237, 240, 242);
   text-decoration: none;
-  text-transform: none;
-
-  /* Appearance and Background */
   background: rgba(108, 133, 149, 0.16);
-  border-width: 1px;
-  border-style: solid;
-  border-color: transparent;
+  border: 1px solid transparent;
   border-radius: 4px;
-  box-shadow: none;
-
-  /* Interactivity and Transitions */
   cursor: pointer;
-  user-select: none;
-  outline: 0px;
-  -webkit-tap-highlight-color: transparent;
+  color: rgb(237, 240, 242);
   transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
-
-/* Added a hover effect for better user experience */
 .header-deposit-btn:hover {
   background: rgba(108, 133, 149, 0.3);
   border-color: rgba(128, 153, 169, 0.5);
 }
 
-/* --- THE HOVER EFFECT CODE --- */
+/* ================================================================= */
+/* ========================= MOBILE HEADER ========================= */
+/* ================================================================= */
 
-.my-hover-effect {
-  /* Initial styles */
-  border: 1px solid transparent;
-
-  /* Smooth transition */
-  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+.header-mobile,
+.mobile-secondary-header {
+  display: none; /* Hidden on desktop */
 }
 
-.my-hover-effect:hover {
-  /* Hover styles */
-  background-color: rgba(108, 133, 149, 0.3);
-  border-color: rgba(128, 153, 169, 0.5);
-  cursor: pointer;
-}
+/* ================================================================= */
+/* =================== RESPONSIVE OVERRIDES ======================== */
+/* ================================================================= */
+@media (max-width: 992px) {
+  .header-desktop {
+    display: none;
+  }
+  .trade-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .trading-container {
+    padding-top: calc(
+      var(--mobile-header-primary-height) +
+        var(--mobile-header-secondary-height)
+    );
+  }
 
-/* --- Main Trading Interface Styles (Unchanged) --- */
-/* ... existing styles ... */
+  /* --- Primary Mobile Header --- */
+  .header-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--mobile-header-primary-height);
+    padding: 0 8px 0 16px;
+    gap: 4px;
+  }
+  .header-left-wrapper,
+  .header-right-wrapper {
+    display: flex;
+    align-items: center;
+  }
+  .header-mobile .icon-btn.menu {
+    width: 40px;
+    height: 40px;
+  }
+  .header-mobile .icon-btn.menu svg {
+    width: 20px;
+    height: 20px;
+  }
+  .header-mobile .account-button button {
+    min-width: 40px;
+    height: 40px;
+    padding: 4px 8px;
+  }
+  .header-mobile .header-deposit-btn {
+    min-width: auto;
+    min-height: 32px;
+    padding: 3px 16px;
+  }
+
+  /* --- Secondary Mobile Header --- */
+  .mobile-secondary-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--mobile-header-secondary-height);
+    padding: 4px 16px;
+    border-top: 1px solid var(--border-color);
+  }
+  .instrument-selector-mobile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .pair-name-mobile {
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .icon-stack-mobile {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  .icon-stack-mobile svg {
+    position: absolute;
+    border-radius: 50%;
+    width: 11px;
+    height: 11px;
+  }
+  .icon-stack-mobile svg:first-child {
+    left: 0;
+    top: 0;
+    z-index: 1;
+  }
+  .icon-stack-mobile svg:last-child {
+    right: 0;
+    bottom: 0;
+  }
+  .chevron-down {
+    color: var(--c-text-primary);
+  }
+  .mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mobile-actions .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .mobile-actions .icon-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  .badge-wrapper-mobile {
+    position: relative;
+    display: inline-flex;
+  }
+  .notification-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    top: 14%;
+    right: 14%;
+    transform: translate(50%, -50%);
+    border-radius: 4px;
+    background-color: var(--notification-blue);
+  }
+}

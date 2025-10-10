@@ -3,114 +3,481 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Trading Header Implementation</title>
+    <title>Advanced Trading Panel</title>
     <style>
-      /* All CSS remains completely unchanged, except for the .add-tab-btn:hover rule */
-      body {
-        background-color: #0f1923;
-        margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          Helvetica, Arial, sans-serif;
-      }
-
+      /* --- Root Variables & Base Styles --- */
       :root {
-        --c-text-primary: #e6e8eb;
-        --c-text-secondary: #8a9bad;
-        --c-background-paper: #1a2a38;
-        --c-background-onpaper: #2c3e50;
-        --c-exness-main: #ffc800;
-        --f-country-simple-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-          Roboto, Helvetica, Arial, sans-serif;
+        --f-country-simple-family: "Roboto", sans-serif;
+        --c-background-paper: #141d22;
+        --c-text-primary: #d1d4dc;
+        --c-text-secondary: #8a92a5;
+        --c-other-dividerLight: rgba(255, 255, 255, 0.12);
+        --c-border-primary: #4a5068;
+        --c-interactive-primary: #1e88e5;
+        --c-interactive-secondary: #e53935;
+        --c-surface-secondary: #3c4258;
+
+        /* Variables from the new component for consistency */
+        --c-error-main: #d32f2f;
+        --c-info-main: #0288d1;
+        --c-error-brandedContent: #d32f2f;
+        --c-common-white: #ffffff;
       }
 
-      .header-left {
-        display: flex;
-        align-items: center;
-        background-color: var(--c-background-paper);
-        height: 64px;
-        width: 100%;
-        border-bottom: 1px solid var(--c-background-onpaper);
-        box-sizing: border-box;
-      }
+      @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap");
 
-      .logo {
-        display: block;
-        height: 40px;
-        padding: 13px 26px 11px 13px;
-      }
-
-      .instrument-tabs-container {
-        display: flex;
-        flex-direction: row;
-        height: 100%;
-        overflow: hidden;
-      }
-
-      .instrument-tab {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        height: 100%;
-        max-width: 170px;
-        padding: 0 16px;
-        box-sizing: border-box;
-        white-space: nowrap;
-        cursor: pointer;
-        color: var(--c-text-secondary);
-        border-bottom: 4px solid transparent;
-        transition: color 0.2s, border-color 0.2s;
-      }
-
-      .instrument-tab:hover:not(.active) {
-        border-bottom: 2px solid var(--c-text-primary);
-      }
-
-      .instrument-tab.active {
+      body {
+        font-family: var(--f-country-simple-family);
+        background-color: #1a1e2b;
         color: var(--c-text-primary);
-        border-bottom: 4px solid var(--c-text-primary);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
       }
 
-      .pair-name {
+      /* --- Main Panel Container --- */
+      .OrderPanel {
+        background-color: var(--c-background-paper);
+        border-radius: 4px;
+        width: 260px;
+        padding: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      /* --- Panel Header --- */
+      .PanelHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .InstrumentInfo {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-weight: 400;
+        line-height: 20px;
         font-size: 14px;
-        font-weight: 500;
+        letter-spacing: 0.3px;
       }
-
-      .icon-stack {
+      .StackedFlagsContainer {
         position: relative;
-        width: 32px;
-        height: 32px;
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+      .StackedFlagsContainer .Flag {
+        position: absolute;
+        border-radius: 50%;
+        width: 11px;
+        height: 11px;
         display: flex;
         align-items: center;
         justify-content: center;
       }
-
-      .icon-stack svg {
-        position: absolute;
-        border-radius: 50%;
-      }
-
-      .icon-stack svg:first-child {
-        width: 22px;
-        height: 22px;
+      .StackedFlagsContainer .Flag:first-child {
         left: 0;
         top: 0;
+        z-index: 1;
       }
-      .icon-stack svg:last-child {
-        width: 22px;
-        height: 22px;
+      .StackedFlagsContainer .Flag:last-child {
         right: 0;
         bottom: 0;
       }
-
-      .icon-stack svg:only-child {
-        width: 32px;
-        height: 32px;
-        left: 0;
-        top: 0;
+      .StackedFlagsContainer .Flag svg {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        position: relative;
+      }
+      .StackedFlagsContainer .Flag svg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 1px var(--c-other-dividerLight);
+      }
+      .InstrumentName {
+        line-height: 16px;
+      }
+      .CloseButton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        outline: 0;
+        border: 1px solid transparent;
+        margin: 0;
+        cursor: pointer;
+        user-select: none;
+        color: var(--c-text-primary);
+        min-width: 32px;
+        min-height: 32px;
+        padding: 4px;
+        border-radius: 4px;
+        transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .CloseButton:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+      }
+      .CloseButton svg {
+        width: 16px;
+        height: 16px;
       }
 
-      .add-tab-btn {
+      /* --- NEWLY IMPLEMENTED BUTTON & SENTIMENT STYLES --- */
+      [dir] .TradeInputsContainer {
+        margin-bottom: 16px;
+      }
+      .TradeInputsContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .TradeActions {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .OrderButtons {
+        position: relative;
+        display: flex;
+        gap: 4px;
+      }
+      .OrderButtons > div:not(.SpreadDisplay) {
+        flex-grow: 0;
+        flex-shrink: 0;
+        flex-basis: calc(50% - 2px);
+        width: calc(50% - 2px);
+      }
+      [dir] .OrderButton.OrderButton--sell {
+        border: 1px solid var(--c-error-main);
+      }
+      [dir] .OrderButton {
+        padding: 12px;
+        border-width: 1px;
+        border-color: transparent;
+        border-radius: 4px;
+        background-color: transparent;
+        cursor: pointer;
+      }
+      .OrderButton.OrderButton--sell {
+        align-items: flex-start;
+        color: var(--c-error-brandedContent);
+      }
+      .OrderButton {
+        position: relative;
+        appearance: none;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        width: 100%;
+        height: 100%;
+      }
+      .Typography_Caption {
+        margin: 0px;
+        font-family: var(--f-country-simple-family);
+        font-weight: 400;
+        line-height: 16px;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+      }
+      .OrderButton_Label {
+        opacity: 0.5;
+      }
+      .PriceDisplay_Major {
+        font-size: 20px;
+        line-height: 20px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+      }
+      .PriceDisplay_Minor {
+        vertical-align: super;
+        font-size: 12px;
+      }
+      [dir] .OrderButton.OrderButton--buy {
+        border: 1px solid var(--c-info-main);
+      }
+      .OrderButton.OrderButton--buy.is-active {
+        background-color: var(--c-info-main);
+        color: var(--c-common-white);
+      }
+      .OrderButton.OrderButton--buy:hover {
+        background-color: rgba(2, 136, 209, 0.1);
+      }
+      .OrderButton.OrderButton--sell:hover {
+        background-color: rgba(211, 47, 47, 0.1);
+      }
+      .OrderButton.OrderButton--buy {
+        align-items: flex-end;
+        color: var(--c-info-main);
+      }
+      [dir="ltr"] .SpreadDisplay {
+        left: 50%;
+        transform: translate(-50%);
+      }
+      [dir] .SpreadDisplay {
+        padding: 0 4px;
+        border-radius: 5px 5px 0 0;
+        background-color: var(--c-background-paper);
+      }
+      .SpreadDisplay {
+        position: absolute;
+        bottom: 0;
+        font-size: 10px;
+        line-height: 18px;
+        color: var(--c-text-primary);
+        transform-style: preserve-3d;
+        overflow: visible;
+      }
+      .SpreadDisplay.has-borders:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        width: calc(50% - 2px);
+        height: 18px;
+        border-block-start: 1px solid var(--c-error-main);
+      }
+      [dir="ltr"] .SpreadDisplay.has-borders:after {
+        right: 0;
+      }
+      [dir] .SpreadDisplay.has-borders:after {
+        border-inline-end: 1px solid var(--c-info-main);
+        border-start-end-radius: 4px;
+      }
+      .SpreadDisplay.has-borders:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        width: calc(50% - 3px);
+        height: 18px;
+        border-block-start: 1px solid var(--c-info-main);
+      }
+      .SentimentIndicator {
+        width: 100%;
+        display: flex;
+      }
+      .SentimentIndicator_TooltipWrapper,
+      .SentimentIndicator_TooltipWrapper span {
+        width: 100%;
+      }
+      .SentimentIndicator_BarWrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2px;
+      }
+      .SentimentIndicator--sell {
+        color: var(--c-error-brandedContent);
+      }
+      .SentimentIndicator_Percent {
+        flex-shrink: 3;
+        white-space: nowrap;
+      }
+      .SentimentIndicator_Line {
+        flex-grow: 3;
+        height: 3px;
+      }
+      [dir] .SentimentIndicator--buy {
+        text-align: end;
+      }
+      .SentimentIndicator--buy {
+        color: var(--c-info-main);
+      }
+
+      /* --- Toggle Button Group Styles --- */
+      .ToggleButtonGroup {
+        display: flex;
+        margin-bottom: 16px;
+        border-radius: 8px;
+        padding: calc(3px);
+        border: 1px solid rgba(237, 240, 242, 0.2);
+      }
+      .ToggleButton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+        background-color: transparent;
+        outline: 0px;
+        margin: 0px;
+        cursor: pointer;
+        user-select: none;
+        vertical-align: middle;
+        appearance: none;
+        text-decoration: none;
+        padding: 7px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        width: 100%;
+        font-family: unset;
+        font-weight: 400;
+        line-height: 20px;
+        font-size: 14px;
+        letter-spacing: 0.3px;
+        text-transform: none;
+        border-radius: 4px;
+        color: rgb(237, 240, 242);
+        min-width: 64px;
+        height: 32px;
+      }
+      .ToggleButton.is-grouped {
+        border-color: transparent;
+      }
+      /* This now uses .active to match your existing JavaScript */
+      .ToggleButton.active {
+        background-color: rgba(108, 133, 149, 0.16);
+        color: rgb(237, 240, 242);
+      }
+      .ToggleButton:hover {
+        text-decoration: none;
+        background-color: rgba(237, 240, 242, 0.12);
+        border-color: rgb(145, 163, 176);
+      }
+      /* This also uses .active for hover consistency */
+      .ToggleButton.active:hover {
+        background-color: rgba(108, 133, 149, 0.2);
+        border-color: rgb(145, 163, 176);
+      }
+      @media (hover: none) {
+        .ToggleButton:hover {
+          background-color: transparent;
+        }
+      }
+      /* --- Volume Input Component (Unique Classes - Safe to Add) --- */
+      .VolumeInput {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 16px; /* Maintains original spacing */
+      }
+      .VolumeInput_Label {
+        margin: 0px;
+        font-family: var(--f-country-simple-family);
+        font-weight: 400;
+        line-height: 16px;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        color: var(--c-text-secondary);
+      }
+      [dir] .VolumeInput_Container {
+        border: 1px solid var(--c-border-primary); /* Uses existing project variable */
+        border-radius: 4px;
+        transition: border-color 0.2s;
+      }
+      [dir] .VolumeInput_Container:hover {
+        border-color: var(
+          --c-text-secondary
+        ); /* Uses existing project variable */
+      }
+      .VolumeInput_Container {
+        display: flex;
+        gap: 2px;
+        justify-content: space-between;
+        align-items: center;
+      }
+      [dir="ltr"] .VolumeInput_Control {
+        padding: 8px 0 8px 12px;
+      }
+      [dir] .VolumeInput_Control {
+        margin: 0;
+        border: none;
+        background-color: transparent;
+        outline: none;
+      }
+      .VolumeInput_Control {
+        flex-grow: 1;
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0.3px;
+        color: var(--c-text-primary);
+      }
+      .VolumeInput_Actions {
+        display: flex;
+        gap: 2px;
+        justify-content: space-between;
+        align-items: center;
+      }
+      [dir="ltr"] .VolumeInput_UnitWrapper {
+        margin-right: 8px;
+      }
+      .VolumeInput_UnitWrapper {
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+      }
+      .VolumeInput_UnitLabel {
+        color: var(--c-text-secondary);
+        font-family: var(--f-country-simple-family);
+        font-weight: 400;
+        line-height: 16px;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+      }
+      .VolumeInput_Stepper {
+        display: flex;
+        flex: 0 0 76px;
+      }
+      [dir] .VolumeInput_StepperButton {
+        border: none;
+        background-color: transparent;
+        cursor: pointer;
+      }
+      [dir="ltr"] .VolumeInput_StepperButton {
+        border-left: 1px solid var(--c-border-primary); /* Uses existing project variable */
+      }
+      .VolumeInput_StepperButton {
+        appearance: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 38px;
+        height: 38px;
+        color: var(--c-text-secondary);
+        touch-action: manipulation;
+        transition: background-color 0.2s;
+      }
+      .VolumeInput_StepperButton:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+      .unit,
+      .limit-btn {
+        padding: 0 10px;
+        color: var(--c-text-secondary);
+      }
+      .limit-btn {
+        background-color: transparent;
+        border: none;
+        border-left: 1px solid var(--c-border-primary);
+        cursor: pointer;
+      }
+      .stepper-btn {
+        background: none;
+        border: none;
+        color: var(--c-text-primary);
+        font-size: 20px;
+        cursor: pointer;
+        padding: 0 12px;
+      }
+      .pips-info {
+        font-size: 12px;
+        color: var(--c-text-secondary);
+        margin-top: 5px;
+      }
+      /* --- Order Action Buttons --- */
+      .OrderActions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 8px; /* Maintains spacing */
+      }
+      .ActionButton {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -122,54 +489,6 @@
         vertical-align: middle;
         appearance: none;
         text-decoration: none;
-        box-shadow: none;
-        min-width: 48px;
-        width: 48px;
-        height: 48px;
-        color: var(--c-exness-main);
-        font-family: var(--f-country-simple-family);
-        background: transparent;
-        border: 1px solid transparent;
-        border-radius: 4px;
-        padding: 0;
-        margin: 0;
-        outline: 0px;
-        transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
-          box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1),
-          border-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
-          color 250ms cubic-bezier(0.4, 0, 0.2, 1);
-      }
-
-      /* 
-        ============================================================
-        THIS IS THE ONLY SECTION THAT HAS BEEN CHANGED
-        ============================================================
-        */
-      .add-tab-btn:hover {
-        background-color: rgba(108, 133, 149, 0.3);
-        border-color: rgba(128, 153, 169, 0.5);
-      }
-
-      .add-tab-btn svg {
-        width: 24px;
-        height: 24px;
-      }
-
-      .close-tab-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        -webkit-tap-highlight-color: transparent;
-        cursor: pointer;
-        user-select: none;
-        vertical-align: middle;
-        appearance: none;
-        box-shadow: none;
-        text-transform: none;
-        color: rgb(255, 229, 53);
-        min-width: 24px;
-        min-height: 24px;
         font-family: var(--f-country-simple-family);
         font-weight: 400;
         line-height: 20px;
@@ -177,131 +496,447 @@
         letter-spacing: 0.3px;
         outline: 0px;
         margin: 0px;
-        text-decoration: none;
-        padding: 0;
+        min-height: 40px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        border: 1px solid transparent;
         transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
           box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1),
           border-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
           color 250ms cubic-bezier(0.4, 0, 0.2, 1);
-        border-radius: 4px;
+      }
+      .ConfirmButton {
+        width: 100%;
+        color: var(--c-common-white);
+        border: none;
+      }
+      .ConfirmButton--buy {
+        background-color: var(--c-info-main);
+      }
+      .ConfirmButton--buy:hover {
+        background-color: #0277bd;
+      }
+      .CancelButton {
+        color: rgb(237, 240, 242);
+        min-width: 80px;
+        padding: 5px 20px;
+        background: rgba(108, 133, 149, 0.16);
+      }
+      .CancelButton:hover {
+        background: rgba(108, 133, 149, 0.3);
+        border-color: rgba(108, 133, 149, 0.5);
+      }
+      /* --- Trade Info Details (Unique Classes - Safe to Add) --- */
+      .TradeInfo {
+        display: flex;
+        flex-direction: column;
+        font-family: var(--f-country-simple-family);
+        font-weight: 400;
+        line-height: 16px;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        gap: 4px;
+      }
+      .TradeInfo_Row {
+        display: flex;
+
+        justify-content: space-between;
+        color: var(--c-text-secondary);
+        align-items: center;
+      }
+      .TradeInfo_Title {
+        max-width: 100px;
+        flex-shrink: 0;
+      }
+      .TradeInfo_ValueContainer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 4px;
+      }
+      [dir] .TradeInfo_Value {
+        text-align: end;
+      }
+      .TradeInfo_Value {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--c-text-primary);
+      }
+      [dir="ltr"] .TradeInfo_TooltipIcon {
+        margin-left: 4px;
+      }
+      .TradeInfo_TooltipIcon {
+        max-height: 16px;
+        display: flex;
+        align-items: center;
+        color: var(--c-text-secondary);
+      }
+      .TradeInfo_ToggleButton {
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        text-align: left;
+      }
+      .TradeInfo_ToggleButtonText {
+        position: relative;
+        text-decoration: underline;
+        color: var(--c-text-secondary);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-family: var(--f-country-simple-family);
+        font-weight: 400;
+        line-height: 16px;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+      }
+      #advanced-info {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+      }
+      #advanced-info.visible {
+        max-height: 100px;
+      }
+      #info-toggle {
+        color: var(--c-text-secondary);
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      .hidden {
+        display: none;
+      }
+
+      /* --- Hover Effects --- */
+      .my-hover-effect,
+      .cool-hover-effect {
         border: 1px solid transparent;
-        background: transparent;
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 24px;
-        height: 24px;
-        opacity: 0;
+        border-radius: 4px;
+        transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+          border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
       }
-
-      .instrument-tab:hover .close-tab-btn {
-        opacity: 1;
-      }
-
-      .close-tab-btn:hover {
-        background-color: rgba(255, 229, 53, 0.1);
-        border-color: rgba(255, 229, 53, 0.5);
-      }
-
-      .close-tab-btn svg {
-        width: 16px;
-        height: 16px;
+      .my-hover-effect:hover,
+      .cool-hover-effect:hover {
+        background-color: rgba(108, 133, 149, 0.3);
+        border-color: rgba(128, 153, 169, 0.5);
       }
     </style>
   </head>
-  <body>
-    <div class="header-left">
-      <img
-        src="https://assets.exness.com/static/images/logo-yellow-horizontal.svg"
-        alt="ForexTrade Logo"
-        class="logo"
-      />
+  <body dir="ltr">
+    <div class="OrderPanel">
+      <!-- Header (Unchanged) -->
+      <div class="PanelHeader">
+        <div class="InstrumentInfo" aria-label="Euro vs US Dollar">
+          <div class="StackedFlagsContainer">
+            <div class="Flag">
+              <svg><use href="#eur"></use></svg>
+            </div>
+            <div class="Flag">
+              <svg><use href="#usd"></use></svg>
+            </div>
+          </div>
+          <span class="InstrumentName">EUR/USD</span>
+        </div>
+        <button class="CloseButton my-hover-effect" type="button">
+          <svg><use href="#x"></use></svg>
+        </button>
+      </div>
 
-      <div class="instrument-tabs-container">
-        <!-- Active Tab -->
-        <div class="instrument-tab active">
-          <div class="icon-stack">
-            <svg><use href="#eur"></use></svg>
-            <svg><use href="#usd"></use></svg>
+      <!-- NEWLY IMPLEMENTED SECTION -->
+      <div class="TradeInputsContainer">
+        <div class="TradeActions">
+          <div class="OrderButtons">
+            <div class="" aria-label="New Sell order">
+              <button
+                class="OrderButton OrderButton--sell"
+                data-test="order-button-sell"
+                type="button"
+              >
+                <span
+                  class="Typography_Caption OrderButton_Label"
+                  data-test="order-button-label"
+                  >Sell</span
+                >
+                <div data-test="order-button-price">
+                  <span class="Typography_Caption" data-test="first-pip"
+                    >1.15</span
+                  ><span class="PriceDisplay_Major" data-test="major-pip"
+                    >58</span
+                  ><span
+                    class="Typography_Caption PriceDisplay_Minor"
+                    data-test="minor-pip"
+                    >6</span
+                  >
+                </div>
+                <span
+                  class="Typography_Caption"
+                  data-test="order-button-limit-price"
+                ></span>
+              </button>
+            </div>
+            <div class="" aria-label="New Buy order">
+              <button
+                class="OrderButton OrderButton--buy is-active"
+                data-test="order-button-buy"
+                type="button"
+              >
+                <span
+                  class="Typography_Caption OrderButton_Label"
+                  data-test="order-button-label"
+                  >Buy</span
+                >
+                <div data-test="order-button-price">
+                  <span class="Typography_Caption" data-test="first-pip"
+                    >1.15</span
+                  ><span class="PriceDisplay_Major" data-test="major-pip"
+                    >59</span
+                  ><span
+                    class="Typography_Caption PriceDisplay_Minor"
+                    data-test="minor-pip"
+                    >4</span
+                  >
+                </div>
+                <span
+                  class="Typography_Caption"
+                  data-test="order-button-limit-price"
+                ></span>
+              </button>
+            </div>
+            <div class="SpreadDisplay has-borders" data-test="spread">
+              <div class="" data-test="spread-tooltip">0.8</div>
+            </div>
           </div>
-          <span class="pair-name">EUR/USD</span>
-          <button class="close-tab-btn">
-            <svg><use href="#x"></use></svg>
-          </button>
-        </div>
-        <!-- Other Tabs -->
-        <div class="instrument-tab">
-          <div class="icon-stack">
-            <svg><use href="#gbp"></use></svg>
-            <svg><use href="#jpy"></use></svg>
+          <div class="SentimentIndicator" data-test="sentiments">
+            <div
+              class="SentimentIndicator_TooltipWrapper"
+              aria-label="Sentiment indicator shows the percentage of buy and sell orders that were recently opened by traders."
+              data-test="sentiments-tooltip"
+            >
+              <div class="SentimentIndicator_BarWrapper">
+                <span
+                  class="Typography_Caption SentimentIndicator_Percent SentimentIndicator--sell"
+                  ><span dir="ltr" data-test="sentimentsSellValue"
+                    >⁦60%⁩</span
+                  ></span
+                >
+                <span
+                  class="SentimentIndicator_Line"
+                  style="
+                    background: linear-gradient(
+                      to right,
+                      var(--c-error-main),
+                      var(--c-error-main) 60%,
+                      var(--c-info-main) 60%,
+                      var(--c-info-main)
+                    );
+                  "
+                ></span>
+                <span
+                  class="Typography_Caption SentimentIndicator_Percent SentimentIndicator--buy"
+                  ><span dir="ltr" data-test="sentimentsBuyValue"
+                    >⁦40%⁩</span
+                  ></span
+                >
+              </div>
+            </div>
           </div>
-          <span class="pair-name">GBP/JPY</span>
-          <button class="close-tab-btn">
-            <svg><use href="#x"></use></svg>
-          </button>
-        </div>
-        <div class="instrument-tab">
-          <div class="icon-stack">
-            <svg><use href="#aud"></use></svg>
-            <svg><use href="#cad"></use></svg>
-          </div>
-          <span class="pair-name">AUD/CAD</span>
-          <button class="close-tab-btn">
-            <svg><use href="#x"></use></svg>
-          </button>
-        </div>
-        <div class="instrument-tab">
-          <div class="icon-stack">
-            <svg><use href="#chf"></use></svg>
-            <svg><use href="#jpy"></use></svg>
-          </div>
-          <span class="pair-name">CHF/JPY</span>
-          <button class="close-tab-btn">
-            <svg><use href="#x"></use></svg>
-          </button>
         </div>
       </div>
 
-      <button class="add-tab-btn">
-        <svg><use href="#plus"></use></svg>
-      </button>
+      <!-- Rest of the Panel Body (Unchanged) -->
+      <!-- PASTE THIS NEW HTML IN ITS PLACE -->
+      <div role="group" class="ToggleButtonGroup">
+        <button
+          class="ToggleButton is-grouped"
+          id="market-tab"
+          type="button"
+          aria-pressed="false"
+        >
+          Market
+        </button>
+        <button
+          class="ToggleButton is-grouped active"
+          id="pending-tab"
+          type="button"
+          aria-pressed="true"
+        >
+          Pending
+        </button>
+      </div>
+
+      <div class="input-group hidden" id="open-price-group">
+        <label for="open-price">Open price</label>
+        <div class="input-field-wrapper">
+          <input
+            type="number"
+            id="open-price"
+            class="input-field"
+            value="1.16309"
+            step="0.00001"
+          />
+          <button class="limit-btn">Limit</button>
+          <button class="stepper-btn" id="price-minus">−</button>
+          <button class="stepper-btn" id="price-plus">+</button>
+        </div>
+        <div class="pips-info" id="pips-diff">-1.6 pips</div>
+      </div>
+
+      <!-- PASTE THIS NEW HTML IN ITS PLACE -->
+      <div class="VolumeInput" data-test="order-panel-volume-input">
+        <div class="VolumeInput_Label">
+          <label data-test="label" for="volume">Volume</label>
+        </div>
+        <div class="VolumeInput_Container" data-test="input-wrapper">
+          <input
+            autocomplete="off"
+            class="VolumeInput_Control"
+            data-test="input"
+            id="volume"
+            inputmode="decimal"
+            type="text"
+            value="0.01"
+          />
+          <div class="VolumeInput_Actions">
+            <div class="VolumeInput_UnitWrapper">
+              <span class="VolumeInput_UnitLabel">Lots</span>
+            </div>
+            <div class="VolumeInput_Stepper">
+              <button
+                class="VolumeInput_StepperButton"
+                data-test="button-minus"
+                type="button"
+                id="volume-minus"
+              >
+                <svg width="16" height="16" fill="currentColor">
+                  <use href="#minus"></use>
+                </svg>
+              </button>
+              <button
+                class="VolumeInput_StepperButton"
+                data-test="button-plus"
+                type="button"
+                id="volume-plus"
+              >
+                <svg width="16" height="16" fill="currentColor">
+                  <use href="#plus"></use>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASTE THIS NEW HTML IN ITS PLACE -->
+      <div class="OrderActions">
+        <!-- The id="confirm-btn" is added here to preserve functionality -->
+        <button
+          class="ActionButton ConfirmButton ConfirmButton--buy"
+          id="confirm-btn"
+          tabindex="0"
+          type="submit"
+          data-test="order-panel-confirmation"
+        >
+          Confirm Buy 0.01 lots
+        </button>
+        <!-- The new cancel button -->
+        <button class="ActionButton CancelButton" tabindex="0" type="button">
+          Cancel
+        </button>
+      </div>
+      <!-- PASTE THIS NEW, SAFE HTML IN ITS PLACE -->
+      <div class="TradeInfo" data-test="order-panel-details">
+        <!-- Basic Info -->
+        <div class="TradeInfo_Row" data-test="fees-type">
+          <div class="TradeInfo_Title">Fees:</div>
+          <div class="TradeInfo_ValueContainer">
+            <div class="TradeInfo_Value">
+              ≈ <span id="fees-value">0.08</span> USD
+            </div>
+            <div class="TradeInfo_TooltipIcon" data-test="fees-tooltip">
+              <svg width="16" height="16" fill="currentColor">
+                <use href="#question-circle"></use>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="TradeInfo_Row" data-test="leverage-type">
+          <div class="TradeInfo_Title">Leverage:</div>
+          <div class="TradeInfo_ValueContainer">
+            <div class="TradeInfo_Value">1:2000</div>
+            <div class="TradeInfo_TooltipIcon" data-test="leverage-tooltip">
+              <svg width="16" height="16" fill="currentColor">
+                <use href="#question-circle"></use>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="TradeInfo_Row" data-test="margin-type">
+          <div class="TradeInfo_Title">Margin:</div>
+          <div class="TradeInfo_ValueContainer">
+            <div class="TradeInfo_Value">
+              <span id="margin-value">0.58</span> USD
+            </div>
+          </div>
+        </div>
+
+        <!-- Advanced Info Container with id="advanced-info" -->
+        <div id="advanced-info">
+          <div class="TradeInfo_Row" data-test="swap-type">
+            <div class="TradeInfo_Title">Swap:</div>
+            <div class="TradeInfo_ValueContainer">
+              <div class="TradeInfo_Value">
+                <span id="swap-value">-0.08</span> USD
+              </div>
+              <div class="TradeInfo_TooltipIcon" data-test="swap-tooltip">
+                <svg width="16" height="16" fill="currentColor">
+                  <use href="#question-circle"></use>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="TradeInfo_Row" data-test="pips-type">
+            <div class="TradeInfo_Title">Pip Value:</div>
+            <div class="TradeInfo_ValueContainer">
+              <div class="TradeInfo_Value">
+                <span id="pip-value">0.10</span> USD
+              </div>
+            </div>
+          </div>
+          <div class="TradeInfo_Row" data-test="volume-type">
+            <div class="TradeInfo_Title">Volume in units:</div>
+            <div class="TradeInfo_ValueContainer">
+              <div class="TradeInfo_Value">
+                <span id="volume-units">1,000.00</span> EUR
+              </div>
+            </div>
+          </div>
+          <div class="TradeInfo_Row" data-test="money-type">
+            <div class="TradeInfo_Title">Volume in USD:</div>
+            <div class="TradeInfo_ValueContainer">
+              <div class="TradeInfo_Value">
+                <span id="volume-usd">1,156.41</span> USD
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toggle Button with id="info-toggle" -->
+        <button class="TradeInfo_ToggleButton" id="info-toggle" type="button">
+          <span class="TradeInfo_ToggleButtonText">
+            More
+            <svg width="12" height="12" fill="currentColor">
+              <use href="#custom-caret-down-filled"></use>
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
 
-    <script>
-      // Your JavaScript remains completely unchanged
-      document.addEventListener("DOMContentLoaded", () => {
-        const tabsContainer = document.querySelector(
-          ".instrument-tabs-container"
-        );
-
-        const handleTabClick = (event) => {
-          const clickedTab = event.target.closest(".instrument-tab");
-
-          if (clickedTab) {
-            setActiveTab(clickedTab);
-          }
-        };
-
-        const setActiveTab = (tabToActivate) => {
-          const currentActiveTab = tabsContainer.querySelector(
-            ".instrument-tab.active"
-          );
-
-          if (currentActiveTab && currentActiveTab !== tabToActivate) {
-            currentActiveTab.classList.remove("active");
-          }
-
-          tabToActivate.classList.add("active");
-
-          console.log(
-            `Asset switched to: ${
-              tabToActivate.querySelector(".pair-name").textContent
-            }`
-          );
-        };
-
-        tabsContainer.addEventListener("click", handleTabClick);
-      });
-    </script>
+    <!-- External scripts as requested -->
+    <script src="svg-loader.js"></script>
+    <script src="order-panel.js"></script>
   </body>
 </html>

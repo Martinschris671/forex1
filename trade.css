@@ -323,7 +323,8 @@ table {
   width: 100%;
   border-collapse: collapse;
 }
-th, td {
+th,
+td {
   padding: 10px 12px;
   text-align: left;
   white-space: nowrap;
@@ -460,9 +461,10 @@ input::-webkit-inner-spin-button {
     right: 0;
     z-index: 1000;
   }
-  
+
   /* Style Mobile Headers */
-  .header-mobile, .mobile-secondary-header {
+  .header-mobile,
+  .mobile-secondary-header {
     display: flex;
   }
   .header-mobile {
@@ -498,7 +500,7 @@ input::-webkit-inner-spin-button {
   }
   .header-mobile .header-deposit-btn {
     margin-left: auto;
-    padding: 8px 16px;
+    min-width: unset;
   }
   .instrument-selector {
     display: flex;
@@ -526,7 +528,7 @@ input::-webkit-inner-spin-button {
     border-radius: 50%;
     border: 1.5px solid var(--secondary-bg);
   }
-  
+
   /* Main Content Layout for Mobile */
   /* Add padding to body to prevent content from hiding under fixed header */
   #root {
@@ -540,7 +542,7 @@ input::-webkit-inner-spin-button {
   }
   .center-container {
     /* Set logical order for mobile */
-    order: 1; 
+    order: 1;
     display: flex;
     flex-direction: column;
   }
@@ -560,4 +562,9 @@ input::-webkit-inner-spin-button {
     min-height: 250px;
     max-height: none; /* Remove desktop max-height */
   }
+}
+.menu {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
